@@ -79,7 +79,7 @@ class DijkstraPlanner:
         parents = {}  # Dictionary to store parents
         closed_set = set()  # Set of visited points
         
-        while open_set and len(self.nodes) < 20000:
+        while open_set and len(self.nodes) < 40000:
             # Get node with minimum cost
             current_cost, current = heapq.heappop(open_set)
             current_array = np.array(current)
