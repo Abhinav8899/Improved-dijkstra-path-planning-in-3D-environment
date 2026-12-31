@@ -123,7 +123,7 @@ class DijkstraPlanner:
         # If goal not reached but have nodes, return best partial path
         if self.nodes:
             closest_node = min(closed_set, key=lambda x: np.linalg.norm(np.array(x) - self.goal))
-            path = [self.goal]
+            path = []
             current = closest_node
             while current in parents:
                 path.append(np.array(current))
