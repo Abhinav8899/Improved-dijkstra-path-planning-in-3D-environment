@@ -79,7 +79,7 @@ class DijkstraPlanner:
         parents = {}  # Dictionary to store parents
         closed_set = set()  # Set of visited points
         
-        while open_set and len(self.nodes) < 20000:
+        while open_set and len(self.nodes) < 40000:
             # Get node with minimum cost
             current_cost, current = heapq.heappop(open_set)
             current_array = np.array(current)
@@ -123,7 +123,7 @@ class DijkstraPlanner:
         # If goal not reached but have nodes, return best partial path
         if self.nodes:
             closest_node = min(closed_set, key=lambda x: np.linalg.norm(np.array(x) - self.goal))
-            path = [self.goal]
+            path = []
             current = closest_node
             while current in parents:
                 path.append(np.array(current))
